@@ -19,3 +19,6 @@ phonemirror/.pk-*.txt
 # 临时凭据（不要入库）
 .gh-token
 *.token
+
+# ���ߴ浵
+*.bundle
