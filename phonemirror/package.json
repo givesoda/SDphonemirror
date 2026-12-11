@@ -1,0 +1,21 @@
+{
+    "name":  "phonemirror",
+    "productName":  "PhoneMirror",
+    "version":  "0.1.0",
+    "description":  "Android 手机投屏与实时操控（Windows 桌面端）",
+    "main":  "electron/main.js",
+    "private":  true,
+    "license":  "MIT",
+    "scripts":  {
+                    "start":  "electron .",
+                    "fetch-server":  "node tools/fetch-server.mjs",
+                    "smoke":  "node tools/smoke.mjs",
+                    "smoke:mock":  "node tools/smoke.mjs --mock",
+                    "dist":  "node tools/build.mjs",
+                    "icon":  "node tools/gen-icon.mjs"
+                },
+    "devDependencies":  {
+                            "@electron/packager":  "^20.3.1",
+                            "electron":  "^45.7.0"
+                        }
+}

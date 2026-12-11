@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制资源，禁止换行转换
+*.ico binary
+*.png binary
+*.jar binary
+phonemirror/vendor/scrcpy-server-* binary
+phonemirror/vendor/*.h264.json binary
+phonemirror/package-lock.json -diff

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'"
+    />
+    <title>PhoneMirror</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <div class="brand"><span class="logo"></span>PhoneMirror</div>
+
+      <select id="deviceSelect" title="选择设备"></select>
+      <button id="refreshBtn" class="icon" title="刷新设备列表">⟳</button>
+      <button id="connectBtn" class="primary">连接</button>
+      <button id="disconnectBtn" class="danger" hidden>断开</button>
+
+      <div class="spacer"></div>
+
+      <label class="field"
+        >画质
+        <select id="sizeSelect">
+          <option value="1920">1080p</option>
+          <option value="1600">900p</option>
+          <option value="1280" selected>720p</option>
+          <option value="1024">576p</option>
+        </select>
+      </label>
+      <label class="field"
+        >帧率
+        <select id="fpsSelect">
+          <option value="60">60</option>
+          <option value="30" selected>30</option>
+          <option value="24">24</option>
+          <option value="15">15</option>
+        </select>
+      </label>
+
+      <span id="statusPill" class="pill"><i class="dot"></i><span id="statusText">未连接</span></span>
+    </header>
+
+    <main id="stage">
+      <canvas id="screen" width="720" height="1280"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <h1>连接你的 Android 手机</h1>
+          <ol>
+            <li>手机打开「开发者选项」→ 打开「USB 调试」</li>
+            <li>用数据线连接电脑，手机上点「允许 USB 调试」</li>
+            <li>在上方下拉框选择设备，点「连接」</li>
+          </ol>
+          <p class="hint" id="overlayHint">正在检测设备 ...</p>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" hidden></div>
+    </main>
+
+    <footer id="toolbar">
+      <div class="group">
+        <button data-keyseq="4" title="返回 (Esc)">返回</button>
+        <button data-keyseq="3" title="主页">主页</button>
+        <button data-keyseq="187" title="多任务">多任务</button>
+        <button data-keyseq="24" title="音量 +">音量 +</button>
+        <button data-keyseq="25" title="音量 −">音量 −</button>
+        <button data-keyseq="26" title="电源键">电源</button>
+        <button data-op="rotate" title="旋转屏幕">旋转</button>
+        <button data-op="expand-notification" title="下拉通知栏">通知栏</button>
+      </div>
+
+      <div class="group grow">
+        <input id="textInput" type="text" placeholder="在此输入文字，回车发送（中文通过剪贴板粘贴到手机）" />
+        <button id="sendTextBtn">发送</button>
+      </div>
+
+      <div class="group">
+        <span id="stats">—</span>
+        <button id="screenshotBtn" title="截屏并保存">截图</button>
+        <button id="fullscreenBtn" title="全屏 (F11)">全屏</button>
+      </div>
+    </footer>
+
+    <details id="logBox">
+      <summary>日志</summary>
+      <pre id="log"></pre>
+    </details>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# 依赖与运行产物（不影响源码回退）
+phonemirror/node_modules/
+phonemirror/dist/
+phonemirror/.electron-zip/
+phonemirror/.npm-cache/
+phonemirror/.cache/
+phonemirror/.userdata*/
+phonemirror/.smoke*/
+phonemirror/.verify-dist/
+phonemirror/.launch-*.js
+phonemirror/data/
+phonemirror/build/icon-preview.png
+
+# 日志
+*.log
+phonemirror/.smoke-*.txt
+phonemirror/.pk-*.txt
