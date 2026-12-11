@@ -15,3 +15,7 @@ phonemirror/build/icon-preview.png
 *.log
 phonemirror/.smoke-*.txt
 phonemirror/.pk-*.txt
+
+# 临时凭据（不要入库）
+.gh-token
+*.token
